@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>DEM'S | Construction Group</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: rgba(255, 255, 255, 0) !important;
+            -webkit-focus-ring-color: rgba(255, 255, 255, 0) !important;
+            outline: none !important;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden !important;
+            position: relative;
+        }
+
+        body {
+            overflow-x: hidden !important;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Light Mode */
+        body.light {
+            background-color: #f0f2f5;
+        }
+
+        body.light::before {
+            background: radial-gradient(circle at 50% 50%, #e8eef5 0%, #d0d9e8 100%);
+        }
+
+        body.light .subtitle {
+            color: #555;
+        }
+
+        body.light .contact-item {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            color: #1a1a2e;
+        }
+
+        body.light .contact-item:hover {
+            background: rgba(102, 126, 234, 0.15);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        body.light .particle {
+            background: rgba(0, 0, 0, 0.08);
+        }
+
+        body.light .theme-toggle {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        body.light .theme-toggle i {
+            color: #667eea;
+        }
+
+        body.light h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body.light .dropdown-content {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        body.light .dropdown-content a {
+            color: #1a1a2e;
+        }
+
+        body.light .dropdown-content a:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        body.light .media-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        body.light .media-section .media-title {
+            color: #667eea;
+        }
+
+        body.light .top-gradient {
+            background: linear-gradient(180deg, rgba(240,242,245,0.9) 0%, rgba(240,242,245,0) 100%);
+        }
+
+        /* سایه قوی‌تر لوگو در حالت روز */
+        body.light .profile-logo img {
+            filter: drop-shadow(0 6px 16px rgba(102, 126, 234, 0.5));
+        }
+
+        body.light .profile-logo:hover img {
+            filter: drop-shadow(0 10px 25px rgba(102, 126, 234, 0.7));
+        }
+
+        /* Dark Mode */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #010101;
+            font-family: Arial, sans-serif;
+            position: relative;
+            overflow-x: hidden !important;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #010101 100%);
+            z-index: -2;
+            transition: background 0.3s ease;
+        }
+
+        .top-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(180deg, rgba(1,1,1,0.8) 0%, rgba(1,1,1,0) 100%);
+            z-index: 50;
+            pointer-events: none;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-toggle i {
+            font-size: 22px;
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .theme-toggle:hover i {
+            transform: rotate(30deg);
+        }
+
+        .scroll-hint {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            z-index: 1000;
+            opacity: 0.8;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            animation: bounce 2s ease-in-out infinite;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .scroll-hint.hidden {
+            opacity: 0;
+            visibility: hidden;
+            animation: none;
+        }
+
+        .scroll-hint i {
+            font-size: 24px;
+            color: #667eea;
+        }
+
+        .scroll-hint span {
+            font-size: 11px;
+            color: #888;
+            letter-spacing: 3px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main Content */
+        .main-content {
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-x: hidden !important;
+        }
+
+        .profile {
+            margin-bottom: 40px;
+        }
+
+        .profile-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 8px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .profile-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 0 15px rgba(102, 126, 234, 0.4));
+        }
+
+        .profile-logo:hover {
+            transform: scale(1.08);
+        }
+
+        .profile-logo:hover img {
+            filter: drop-shadow(0 0 30px rgba(102, 126, 234, 0.8));
+        }
+
+        .profile-logo {
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        h1 {
+            margin: 5px 0 5px 0;
+            font-size: 32px;
+            background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textGlow 2s ease-in-out infinite;
+            letter-spacing: 2px;
+        }
+
+        @keyframes textGlow {
+            0%, 100% { text-shadow: 0 0 0px rgba(255, 255, 255, 0); }
+            50% { text-shadow: 0 0 10px rgba(255, 255, 255, 0.3); }
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 14px;
+            letter-spacing: 3px;
+        }
+
+        /* Contact Items */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .contact-link {
+            text-decoration: none;
+            width: 100%;
+        }
+
+        .contact-item {
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: scale(1);
+            color: white;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            width: 100%;
+        }
+
+        .contact-item:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: translateX(10px) scale(1.02);
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-item i {
+            width: 32px;
+            font-size: 24px;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover i {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        .contact-item span {
+            flex: 1;
+            text-align: center;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+            width: 100%;
+        }
+
+        .dropdown > .contact-item {
+            cursor: pointer;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: rgba(20, 20, 30, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            margin-top: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            z-index: 200;
+            animation: dropdownFade 0.3s ease;
+        }
+
+        @keyframes dropdownFade {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown-content.show {
+            display: block;
+        }
+
+        .dropdown-content a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-content a:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: translateX(5px);
+        }
+
+        .dropdown-content a i {
+            width: 24px;
+            font-size: 16px;
+        }
+
+        .dropdown-content a span {
+            flex: 1;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .fa-chevron-down {
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown.open .fa-chevron-down {
+            transform: rotate(180deg);
+        }
+
+        /* Media Section */
+        .media-section {
+            margin-top: 30px;
+            margin-bottom: 30px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            padding: 16px;
+            width: 100%;
+        }
+
+        .media-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        .media-title i {
+            font-size: 22px;
+            color: #667eea;
+            animation: mediaPulse 2s ease-in-out infinite;
+        }
+
+        .media-title span {
+            font-size: 16px;
+            font-weight: 600;
+            color: #667eea;
+            letter-spacing: 2px;
+        }
+
+        @keyframes mediaPulse {
+            0%, 100% { 
+                text-shadow: 0 0 0px rgba(102, 126, 234, 0);
+                transform: scale(1);
+            }
+            50% { 
+                text-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+                transform: scale(1.05);
+            }
+        }
+
+        .media-items {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .media-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: white;
+        }
+
+        .media-item:hover {
+            background: rgba(102, 126, 234, 0.15);
+            transform: translateX(8px);
+            border-color: rgba(102, 126, 234, 0.4);
+        }
+
+        .media-item i {
+            width: 32px;
+            font-size: 22px;
+        }
+
+        .media-item i.fa-envelope {
+            color: #EA4335;
+        }
+
+        .media-item i.fa-phone {
+            color: #667eea;
+        }
+
+        .media-item .media-label {
+            flex: 1;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .media-item .media-value {
+            font-size: 13px;
+            color: #aaa;
+            font-family: monospace;
+            direction: ltr;
+        }
+
+        .media-item:hover .media-value {
+            color: #667eea;
+        }
+
+        /* Icons Colors */
+        .contact-item i.fa-instagram { color: #E4405F; }
+        .contact-item i.fa-whatsapp { color: #25D366; }
+        .contact-item i.fa-phone { color: #667eea; }
+        .contact-item i.fa-globe { color: #00BCD4; }
+        .contact-item i.fa-drive { color: #FFB300; }
+        .contact-item i.fa-cube { color: #9C27B0; }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .theme-toggle {
+                top: 20px;
+                left: 20px;
+                width: 38px;
+                height: 38px;
+            }
+            .theme-toggle i { font-size: 18px; }
+            .profile-logo {
+                width: 90px;
+                height: 90px;
+                margin-bottom: 5px;
+            }
+            h1 { 
+                font-size: 24px;
+                margin-top: 3px;
+            }
+            .contact-item { padding: 12px 16px; }
+            .contact-item span { font-size: 14px; }
+            .contact-item i { font-size: 20px; width: 28px; }
+            .dropdown-content a span { font-size: 12px; }
+            .media-item .media-value { font-size: 11px; }
+            .media-item .media-label { font-size: 12px; }
+            .scroll-hint {
+                bottom: 20px;
+                display: none;
+            }
+            .scroll-hint i {
+                font-size: 20px;
+            }
+        }
+
+        /* Loading Screen */
+        #loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #010101;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        body.light #loading-screen { background: #f0f2f5; }
+
+        .loader {
+            position: relative;
+            width: 80px;
+            height: 80px;
+        }
+
+        .loader::before, .loader::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            animation: loaderAnim 1.5s ease-in-out infinite;
+        }
+
+        .loader::before {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            animation-delay: 0s;
+        }
+
+        .loader::after {
+            width: 70%;
+            height: 70%;
+            background: #010101;
+            top: 15%;
+            left: 15%;
+            animation-delay: -0.75s;
+        }
+
+        body.light .loader::after { background: #f0f2f5; }
+
+        @keyframes loaderAnim {
+            0%, 100% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1); opacity: 1; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.reveal-active {
+            opacity: 1;
+            transform: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader"></div>
+    </div>
+
+    <div class="top-gradient"></div>
+
+    <div class="scroll-hint" id="scrollHint">
+        <i class="fas fa-chevron-down"></i>
+        <span>SCROLL</span>
+    </div>
+
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-sun"></i>
+    </div>
+
+    <div class="particles" id="particles"></div>
+
+    <div class="main-content">
+        <div class="profile reveal">
+            <div class="profile-logo">
+                <img src="Images/logo3.png" alt="DEM'S Logo">
+            </div>
+            <h1>DEM'S</h1>
+            <div class="subtitle">✦ CONSTRUCTION GROUP ✦</div>
+        </div>
+
+        <div class="contact-info reveal">
+            <div class="dropdown" id="instagramDropdown">
+                <div class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="dropdown-content">
+                    <a href="https://www.instagram.com/demsconstruction.tr" target="_blank">
+                        <i class="fas fa-flag-checkered"></i>
+                        <span>🇹🇷 Türkçe - Instagram</span>
+                    </a>
+                    <a href="https://www.instagram.com/demsconstruction.ru" target="_blank">
+                        <i class="fas fa-flag-checkered"></i>
+                        <span>🇷🇺 Русский - Instagram</span>
+                    </a>
+                    <a href="https://www.instagram.com/demsconstruction.ir" target="_blank">
+                        <i class="fas fa-flag-checkered"></i>
+                        <span>🇮🇷 فارسی - Instagram</span>
+                    </a>
+                    <a href="https://www.instagram.com/dems.construction.il" target="_blank">
+                        <i class="fas fa-flag-checkered"></i>
+                        <span>🇮🇱 עברית - Instagram</span>
+                    </a>
+                    <a href="https://www.instagram.com/demsconstruction.global" target="_blank">
+                        <i class="fas fa-flag-checkered"></i>
+                        <span>🇬🇧 English - Instagram</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="dropdown" id="phoneDropdown">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>Contact Numbers</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="dropdown-content">
+                    <a href="tel:+905391407031">
+                        <i class="fas fa-phone"></i>
+                        <span>📞 +90 539 140 7031</span>
+                    </a>
+                    <a href="tel:+905391407028">
+                        <i class="fas fa-phone"></i>
+                        <span>📞 +90 539 140 7028</span>
+                    </a>
+                </div>
+            </div>
+
+            <a href="https://www.demsconstruction.com" class="contact-link" target="_blank">
+                <div class="contact-item">
+                    <i class="fas fa-globe"></i>
+                    <span>Website</span>
+                </div>
+            </a>
+
+            <a href="https://360.demsconstruction.com" class="contact-link" target="_blank">
+                <div class="contact-item">
+                    <i class="fas fa-cube"></i>
+                    <span>360° Virtual Tour</span>
+                </div>
+            </a>
+
+            <a href="https://drive.google.com/drive/folders/1TI9wSeyWFIXWL9EksuyD6BMlQJIYWY3t" class="contact-link" target="_blank">
+                <div class="contact-item">
+                    <i class="fab fa-google-drive"></i>
+                    <span>Google Drive</span>
+                </div>
+            </a>
+
+            <a href="https://wa.me/905391407031" class="contact-link" target="_blank">
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="media-section reveal">
+            <div class="media-title">
+                <i class="fas fa-photo-video"></i>
+                <span>MEDIA DEPARTMENT</span>
+                <i class="fas fa-music"></i>
+            </div>
+            <div class="media-items">
+                <a href="mailto:Demsconstruction.ads@gmail.com" class="media-item">
+                    <i class="fas fa-envelope"></i>
+                    <span class="media-label">Email</span>
+                    <span class="media-value">Demsconstruction.ads@gmail.com</span>
+                </a>
+                <a href="tel:+905488236512" class="media-item">
+                    <i class="fas fa-phone"></i>
+                    <span class="media-label">Media Line</span>
+                    <span class="media-value">+90 548 823 65 12</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const scrollHint = document.getElementById('scrollHint');
+        let scrollHintHidden = false;
+        
+        function hideScrollHint() {
+            if (scrollHint && !scrollHintHidden) {
+                scrollHint.classList.add('hidden');
+                scrollHintHidden = true;
+            }
+        }
+        
+        if (scrollHint) {
+            scrollHint.addEventListener('click', function() {
+                hideScrollHint();
+                const mediaSection = document.querySelector('.media-section');
+                if (mediaSection) {
+                    mediaSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        }
+        
+        let hasScrolled = false;
+        window.addEventListener('scroll', function() {
+            if (!hasScrolled && window.scrollY > 30) {
+                hasScrolled = true;
+                hideScrollHint();
+            }
+        });
+        
+        // Dropdowns
+        const instagramDropdown = document.getElementById('instagramDropdown');
+        const instagramContent = instagramDropdown.querySelector('.dropdown-content');
+        const phoneDropdown = document.getElementById('phoneDropdown');
+        const phoneContent = phoneDropdown.querySelector('.dropdown-content');
+        
+        instagramDropdown.addEventListener('click', function(e) {
+            e.stopPropagation();
+            instagramDropdown.classList.toggle('open');
+            instagramContent.classList.toggle('show');
+            if (phoneDropdown.classList.contains('open')) {
+                phoneDropdown.classList.remove('open');
+                phoneContent.classList.remove('show');
+            }
+        });
+        
+        phoneDropdown.addEventListener('click', function(e) {
+            e.stopPropagation();
+            phoneDropdown.classList.toggle('open');
+            phoneContent.classList.toggle('show');
+            if (instagramDropdown.classList.contains('open')) {
+                instagramDropdown.classList.remove('open');
+                instagramContent.classList.remove('show');
+            }
+        });
+        
+        document.addEventListener('click', function() {
+            instagramDropdown.classList.remove('open');
+            instagramContent.classList.remove('show');
+            phoneDropdown.classList.remove('open');
+            phoneContent.classList.remove('show');
+        });
+        
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        let isDark = true;
+        
+        function toggleTheme() {
+            if (isDark) {
+                document.body.classList.add('light');
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+                isDark = false;
+            } else {
+                document.body.classList.remove('light');
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+                isDark = true;
+            }
+        }
+        
+        themeToggle.addEventListener('click', toggleTheme);
+        
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') {
+            document.body.classList.add('light');
+            themeIcon.classList.remove('fa-sun');
+            themeIcon.classList.add('fa-moon');
+            isDark = false;
+        } else {
+            document.body.classList.remove('light');
+            themeIcon.classList.add('fa-sun');
+            isDark = true;
+        }
+        
+        // Particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                const size = Math.random() * 4 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = Math.random() * 20 + 10 + 's';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.opacity = Math.random() * 0.3 + 0.1;
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        window.addEventListener('load', function() {
+            const loadingScreen = document.getElementById('loading-screen');
+            setTimeout(function() {
+                loadingScreen.style.opacity = '0';
+                setTimeout(function() {
+                    loadingScreen.style.display = 'none';
+                }, 500);
+            }, 600);
+        });
+        
+        createParticles();
+        
+        // Reveal Animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.reveal');
+            const revealOnScroll = function() {
+                for (let i = 0; i < elements.length; i++) {
+                    let windowHeight = window.innerHeight;
+                    let elementTop = elements[i].getBoundingClientRect().top;
+                    let elementVisible = 100;
+                    if (elementTop < windowHeight - elementVisible) {
+                        elements[i].classList.add('reveal-active');
+                    }
+                }
+            };
+            window.addEventListener('scroll', revealOnScroll);
+            revealOnScroll();
+        });
+    </script>
+</body>
+
+</html>
